@@ -360,6 +360,8 @@ enum SettingsScreenshotRenderer {
     ) {
         let notes: String
         switch language {
+        case .traditionalChinese:
+            notes = "最佳化設定頁面結構\n權限與紀錄集中管理\n修正已知問題"
         case .simplifiedChinese:
             notes = "优化设置页面结构\n权限与日志集中管理\n修复已知问题"
         case .system, .english:
@@ -425,6 +427,7 @@ enum SettingsScreenshotRenderer {
     private static func screenshotLanguage(from value: String?) throws -> AppLanguage {
         switch value?.lowercased() ?? "zh-hans" {
         case "zh-hans", "zh", "chinese": return .simplifiedChinese
+        case "zh-hant": return .traditionalChinese
         case "en", "english": return .english
         case let value: throw RenderingError.invalidLanguage(value)
         }

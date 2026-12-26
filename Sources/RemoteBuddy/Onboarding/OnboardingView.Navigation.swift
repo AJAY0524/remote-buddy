@@ -115,6 +115,7 @@ extension OnboardingView {
                     )) {
                         Text(localization.text("language.system")).tag(AppLanguage.system)
                         Text("简体中文").tag(AppLanguage.simplifiedChinese)
+                        Text("繁體中文").tag(AppLanguage.traditionalChinese)
                         Text("English").tag(AppLanguage.english)
                     } label: {
                         Image(systemName: "globe")

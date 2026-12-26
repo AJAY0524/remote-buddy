@@ -14,7 +14,7 @@ enum RemoteBuddyResourceBundle {
     ) -> URL? {
         let appearances = isDark ? ["dark", "light"] : ["light"]
         let languageSuffix: String? = switch locale?.identifier {
-        case AppLanguage.simplifiedChinese.rawValue: "zh"
+        case AppLanguage.simplifiedChinese.rawValue, AppLanguage.traditionalChinese.rawValue: "zh"
         case AppLanguage.english.rawValue: "en"
         default: nil
         }
@@ -106,6 +106,7 @@ enum RemoteBuddyResourceBundle {
 enum AppLanguage: String, CaseIterable, Codable, Identifiable {
     case system
     case simplifiedChinese = "zh-Hans"
+    case traditionalChinese = "zh-Hant"
     case english = "en"
 
     var id: String { rawValue }
@@ -276,6 +277,8 @@ struct LocalizationSnapshot {
         switch language {
         case .simplifiedChinese:
             return Locale(identifier: "zh-Hans")
+        case .traditionalChinese:
+            return Locale(identifier: "zh-Hant")
         case .english:
             return Locale(identifier: "en")
         case .system:
