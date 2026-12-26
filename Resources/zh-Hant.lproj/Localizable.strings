@@ -1184,7 +1184,7 @@
 "onboarding.controls.progress" = "已偵測到 %@/3 個不同按鍵";
 "onboarding.voice_tool.choose_required" = "請選擇輸入工具。";
 "onboarding.voice_tool.install_required" = "請先安裝並在系統中啟用所選輸入工具，再回到此頁。";
-"onboarding.voice_tool.tap_required" = "此工具需要點按模式：將目前按住模式改為自動點按語音快捷鍵開始和結束，透過語音測試後才生效。";
+"onboarding.voice_tool.tap_required" = "此工具需要點按模式：將目前按住模式改為自動點按語音快捷鍵開始和結束，通過語音測試後才生效。";
 "onboarding.voice_tool.enable_tap" = "開啟點按模式";
 "onboarding.voice_tool.choose_another" = "改選其他工具";
 "onboarding.guide.viewed" = "已檢視";

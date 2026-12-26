@@ -63,7 +63,7 @@ def convert(text: str) -> str:
     for old, new in TERMS:
         text = text.replace(old, new)
     # "通过" means "via" unless it reports a passed check.
-    text = re.sub(r'(?<![已未試證測])通過(?![後"；，。])', "透過", text)
+    text = re.sub(r'(?<![已未試證測])通過(?![後"；，。]|語音測試後)', "透過", text)
     # "应用" means an app here (the verb "apply" is handled in TERMS).
     text = re.sub(r"應用(?!程式)", "App", text)
     # Keep a half-width space between Chinese text and "App".

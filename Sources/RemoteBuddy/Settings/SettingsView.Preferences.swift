@@ -464,7 +464,7 @@ private struct GeneralPreferencesSectionsView: View {
                     }
                     .labelsHidden()
                     .pickerStyle(.segmented)
-                    .frame(width: 300)
+                    .frame(width: 380)
                     .accessibilityIdentifier("general-language-picker")
                 }
             }
