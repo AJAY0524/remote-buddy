@@ -54,7 +54,6 @@ rm -rf "$app/Contents/Resources/AppIcon.iconset" "$app/Contents/Resources/AppIco
     "$app/Contents/Resources/RemoteIllustrations" "$app/Contents/Resources/IconArtwork"
 python3 scripts/generate-common-phrases.py Resources/CommonPhrases/built-in.md "$app/Contents/Resources/CommonPhrases.json"
 cp LICENSE THIRD_PARTY_NOTICES.md "$app/Contents/Resources/"
-scripts/fork/brand.sh "$app"
 cp -R "$bin/Sparkle.framework" "$app/Contents/Frameworks/"
 python3 scripts/thin-framework.py "$app/Contents/Frameworks/Sparkle.framework" "$BUILD_ARCH"
 if ! grep -Fq '@executable_path/../Frameworks' <<< "$(otool -l "$app/Contents/MacOS/RemoteBuddy" | sed -n '/cmd LC_RPATH/,+3p')"; then
@@ -66,6 +65,7 @@ if [[ -n "${RELEASE_BUNDLE_VERSION:-}" ]]; then
     /usr/libexec/PlistBuddy -c "Add :BuddyReleaseVersion string $RELEASE_TAG" "$app/Contents/Info.plist"
 fi
 /usr/libexec/PlistBuddy -c "Set :SUFeedURL https://remote.zfdang.com/appcast-$RELEASE_ARCH_LABEL.xml" "$app/Contents/Info.plist"
+scripts/fork/brand.sh "$app"
 python3 scripts/verify-onboarding-resources.py "$app/Contents/Resources"
 "$root/scripts/sign-bundle.sh" "$app"
 # Publish only after the fresh bundle passes resource validation and signing.
