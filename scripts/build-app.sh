@@ -54,6 +54,16 @@ rm -rf "$app/Contents/Resources/AppIcon.iconset" "$app/Contents/Resources/AppIco
     "$app/Contents/Resources/RemoteIllustrations" "$app/Contents/Resources/IconArtwork"
 python3 scripts/generate-common-phrases.py Resources/CommonPhrases/built-in.md "$app/Contents/Resources/CommonPhrases.json"
 cp LICENSE THIRD_PARTY_NOTICES.md "$app/Contents/Resources/"
+# Fork-only: mark the display name so this build is distinguishable from upstream.
+# Bundle ID is unchanged, so settings and permissions carry over.
+for key in CFBundleDisplayName CFBundleName; do
+    /usr/libexec/PlistBuddy -c "Set :$key Remote Buddy AJ" "$app/Contents/Info.plist"
+done
+cp scripts/fork/AppIcon.icns "$app/Contents/Resources/AppIcon.icns"
+for lproj in "$app"/Contents/Resources/*.lproj; do
+    sed -i '' -E '/^"(CFBundleDisplayName|CFBundleName|app\.name|menu\.about)" = /s/(Remote Buddy|遥控搭子|遙控搭子)/\1 AJ/' \
+        "$lproj/InfoPlist.strings" "$lproj/Localizable.strings"
+done
 cp -R "$bin/Sparkle.framework" "$app/Contents/Frameworks/"
 python3 scripts/thin-framework.py "$app/Contents/Frameworks/Sparkle.framework" "$BUILD_ARCH"
 if ! grep -Fq '@executable_path/../Frameworks' <<< "$(otool -l "$app/Contents/MacOS/RemoteBuddy" | sed -n '/cmd LC_RPATH/,+3p')"; then
