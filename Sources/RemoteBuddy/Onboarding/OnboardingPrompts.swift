@@ -8,7 +8,8 @@ enum OnboardingVoiceGesturePrompt {
         locale: Locale
     ) -> String {
         let isChinese = locale.identifier.lowercased().hasPrefix("zh")
-        let snapshot = LocalizationSnapshot(language: isChinese ? .simplifiedChinese : .english)
+        let chinese: AppLanguage = locale.identifier.contains("Hant") ? .traditionalChinese : .simplifiedChinese
+        let snapshot = LocalizationSnapshot(language: isChinese ? chinese : .english)
         if let descriptor = RemoteCatalog.descriptor(for: controlSource) {
             if tapModeEnabled, let tapKey = descriptor.voicePromptTapKey {
                 return snapshot.text(tapKey)

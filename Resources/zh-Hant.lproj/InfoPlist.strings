@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "遙控搭子";
+"CFBundleName" = "遙控搭子";
+"NSBluetoothAlwaysUsageDescription" = "連線相容藍牙遙控器，接收按鍵與麥克風音訊。";

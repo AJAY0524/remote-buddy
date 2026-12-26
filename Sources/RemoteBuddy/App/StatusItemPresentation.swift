@@ -28,12 +28,12 @@ enum StatusItemIconStyle: String, CaseIterable, Identifiable {
     @MainActor private static var imageCache: [ImageCacheKey: NSImage] = [:]
 
     func title(for locale: Locale, in bundle: Bundle = RemoteBuddyResourceBundle.mainOrDevelopment) -> String {
-        let languageKey = locale.identifier == AppLanguage.simplifiedChinese.rawValue ? "chs" : "eng"
+        let languageKey = locale.identifier.contains("Hant") ? "cht" : locale.identifier.hasPrefix("zh") ? "chs" : "eng"
         let cacheKey = TitleCacheKey(bundleURL: bundle.bundleURL, style: self, language: languageKey)
         if let cached = Self.titleCache.withLock({ $0[cacheKey] }) {
             return cached
         }
-        let languages = languageKey == "chs" ? ["chs", "eng"] : ["eng"]
+        let languages = languageKey == "eng" ? ["eng"] : [languageKey, "eng"]
         var resolved = rawValue.capitalized
         for language in languages {
             guard let url = bundle.url(forResource: "\(rawValue).\(language)", withExtension: "txt",
