@@ -526,6 +526,7 @@ final class BridgeAppModel: ObservableObject, BluetoothRemoteBridgeDelegate {
     func startIfNeeded() {
         guard !started else { return }
         started = true
+        DefaultInputSwitcher.shared.restore()
         applicationIntegrationController.start()
         startAudioSubsystem()
         applyHIDSettings()
@@ -594,6 +595,7 @@ final class BridgeAppModel: ObservableObject, BluetoothRemoteBridgeDelegate {
     }
 
     func stop() {
+        DefaultInputSwitcher.shared.restore()
         HIDCompatibleShortcutSession.shared.flushPendingReleaseIfNeeded()
         customIntegrationCaptureCoordinator.stop()
         applicationIntegrationController.stop()
