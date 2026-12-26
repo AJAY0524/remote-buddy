@@ -194,6 +194,7 @@ extension BridgeAppModel {
             bridge.lastVoiceStartIsPhysicalPress &&
             bridge.identifiedModel.map { RemoteCatalog.descriptor(for: $0).supportsSmartToggleVoiceButton } == true &&
             settings.voiceButtonMode(for: profileID) == .smartToggle
+        DefaultInputSwitcher.shared.acquire { [weak self] in self?.needsBuddyDefaultInput ?? false }
         voiceSession.begin(deviceIdentifier: identifier, voiceTarget: activeTarget)
         if isSmartToggleEligible {
             let pressStartedAt = bridge.lastVoiceStartAt ?? bridge.nowUptime()
